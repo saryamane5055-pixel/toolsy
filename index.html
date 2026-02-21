@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Toolsy.one - Free Online Calculators & Everyday Tools. Fast, private, no signup.">
+    <title>Toolsy.one - Free Online Calculators & Everyday Tools</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22><rect width=%22256%22 height=%22256%22 fill=%22none%22/><path d=%22M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152.06a16,16,0,0,0,0,22.63l44.69,44.68a16,16,0,0,0,22.63,0L227.32,96A16,16,0,0,0,227.32,73.37ZM92.69,208,48,163.31,160,51.31,204.69,96ZM192,108.68,147.32,64l24-24L216,84.68Z%22 fill=%22%230F766E%22/></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Global Styles -->
+    <style>
+        :root {
+            /* Palette: Teal & Grays */
+            --primary: #0F766E;
+            /* Teal 700 */
+            --primary-hover: #115E59;
+            /* Teal 800 */
+            --primary-light: #F0FDFA;
+            /* Teal 50 */
+            --accent: #2DD4BF;
+            /* Teal 400 */
+
+            --bg-body: #F3F4F6;
+            /* Gray 100 */
+            --bg-card: #FFFFFF;
+            --bg-surface: #FFFFFF;
+            --bg-input: #F9FAFB;
+            /* Gray 50 */
+
+            --text-main: #111827;
+            /* Gray 900 */
+            --text-secondary: #4B5563;
+            /* Gray 600 */
+            --text-muted: #9CA3AF;
+            /* Gray 400 */
+            --text-inverse: #FFFFFF;
+
+            --border-color: #E5E7EB;
+            /* Gray 200 */
+            --border-focus: #0F766E;
+
+            /* Shadows for Depth */
+            --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-full: 9999px;
+
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --container-width: 1100px;
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --bg-body: #0f1115;
+            /* Very Dark Gray */
+            --bg-card: #181b21;
+            /* Dark Gray */
+            --bg-surface: #1f232b;
+            /* Lighter Dark */
+            --bg-input: #272c35;
+
+            --text-main: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+
+            --border-color: #2e3440;
+            --primary-light: #132e32;
+
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+        }
+
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        /* Layout Helpers */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Components */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-inverse);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-main);
+            background-color: var(--bg-body);
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+            background-color: var(--bg-surface);
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] header {
+            background-color: rgba(24, 27, 33, 0.85);
+        }
+
+        .nav-content {
+            height: 4.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 4rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, var(--primary-light), transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Tool Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0 4rem;
+        }
+
+        .tool-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: 100%;
+            cursor: pointer;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .tool-icon-wrapper {
+            width: 3.5rem;
+            height: 3.5rem;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .tool-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .tool-link-text {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .tool-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Individual Tool View */
+        .tool-view {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tool-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .tool-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .result-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-top: 2rem;
+            text-align: center;
+            display: none;
+            box-shadow: var(--shadow-md);
+            border-left: 5px solid var(--primary);
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            margin: 0.5rem 0;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-top: 4rem;
+            padding: 2rem;
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .content-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .content-section p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .content-section ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .content-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Related Tools */
+        .related-tools {
+            margin-top: 3rem;
+        }
+
+        .related-tools h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .related-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: var(--transition);
+            display: block;
+        }
+
+        .related-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .related-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .related-title {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+
+        /* Ads */
+        .ad-slot {
+            width: 100%;
+            height: 100px;
+            background-color: var(--bg-input);
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 1px dashed var(--border-color);
+            position: relative;
+        }
+
+        .ad-slot::after {
+            content: "Advertisement Space";
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 1.25rem 0;
+            margin-top: auto;
+            color: var(--text-secondary);
+        }
+
+        .footer-legal-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 0;
+            transition: var(--transition);
+        }
+
+        .footer-legal-btn:hover {
+            color: var(--primary);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 640px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.95) translateY(12px);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 1.75rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .modal-head h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .modal-head h2 span.modal-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: var(--radius-full);
+        }
+
+        .modal-close-btn {
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .modal-close-btn:hover {
+            background: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 1.5rem 1.75rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .modal-section {
+            margin-bottom: 1.4rem;
+        }
+
+        .modal-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-section p,
+        .modal-section li {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .modal-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .modal-section ul li::before {
+            content: '▸ ';
+            color: var(--primary);
+        }
+
+        .modal-foot {
+            padding: 1rem 1.75rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tool-view {
+                padding: 0 1rem;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Utility classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-input);
+            padding: 0.25rem;
+            border-radius: var(--radius-full);
+            width: fit-content;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            border: none;
+            background: transparent;
+        }
+
+        .tab-btn.active {
+            background-color: var(--bg-card);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <a href="#/" class="logo">
+                <i class="ph-fill ph-circles-three-plus"></i> toolsy.one
+            </a>
+            <nav class="nav-links">
+                <a href="#/" class="nav-link">Home</a>
+                <a href="#/percentage-calculator" class="nav-link">Percentage</a>
+                <a href="#/unit-converter" class="nav-link">Converter</a>
+                <a href="#/bmi-calculator" class="nav-link">BMI</a>
+                <a href="#/emi-calculator" class="nav-link">EMI</a>
+            </nav>
+            <button class="btn btn-outline" id="theme-toggle"
+                style="padding: 0.5rem; border-radius: 50%; aspect-ratio: 1;" aria-label="Toggle Dark Mode">
+                <i class="ph ph-moon" style="font-size: 1.2rem;"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container" id="app">
+        <!-- Content Injected via JS -->
+    </main>
+
+    <footer>
+        <div class="container" style="display:flex; flex-direction:column; align-items:center; gap:0.6rem;">
+
+            <div class="logo" style="font-size:1rem; opacity:0.8;">toolsy.one</div>
+
+            <div style="display:flex; gap:1.5rem; font-size:0.9rem; flex-wrap:wrap; justify-content:center;">
+                <a href="#/">Home</a>
+                <a href="#/percentage-calculator">Percentage</a>
+                <a href="#/unit-converter">Converter</a>
+                <a href="#/pdf-tools">PDF Tools</a>
+            </div>
+
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; justify-content:center;">
+                <button class="footer-legal-btn" id="openTermsBtn">Terms &amp; Conditions</button>
+                <span style="color:var(--text-muted); font-size:0.75rem; user-select:none;">|</span>
+                <button class="footer-legal-btn" id="openPrivacyBtn">Privacy Policy</button>
+                <span style="color:var(--text-muted); font-size:0.75rem; user-select:none;">|</span>
+                <button class="footer-legal-btn" id="contactRevealBtn">Contact</button>
+            </div>
+
+            <div id="contactEmailReveal"
+                style="overflow:hidden; max-height:0; opacity:0; transition:max-height 0.35s ease, opacity 0.3s ease; text-align:center;">
+                <span style="font-size:0.82rem; color:var(--text-secondary);">&#9993;&nbsp;
+                    <strong style="color:var(--primary); letter-spacing:0.01em;">sarang499xxx@gmail.com</strong>
+                </span>
+            </div>
+
+            <div style="font-size:0.78rem; opacity:0.55; text-align:center; max-width:480px;">
+                &copy; 2026 Toolsy.one &mdash; All rights reserved. Tools are provided for informational purposes only.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ── TERMS & CONDITIONS MODAL ──────────────────────────── -->
+    <div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsMH">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="termsMH">Terms &amp; Conditions <span class="modal-badge">Legal</span></h2>
+                <button class="modal-close-btn" data-close="termsModal" aria-label="Close">&#10005;</button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-section">
+                    <div class="modal-section-title">About This Platform</div>
+                    <ul>
+                        <li>Toolsy.one is a <strong>free online tools platform</strong> providing everyday calculators
+                            and utilities at no cost.</li>
+                        <li><strong>No login or signup is required</strong> to use any tool on this site. All tools are
+                            freely accessible to everyone.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">Data &amp; Privacy</div>
+                    <ul>
+                        <li><strong>No personal data is collected</strong> from users. We do not request, store, or
+                            transmit your personal information.</li>
+                        <li>All data you enter into any tool is processed locally in your browser and is not sent to any
+                            server.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">Accuracy Disclaimer</div>
+                    <ul>
+                        <li>Results are provided for <strong>informational purposes only</strong>. We make no guarantee
+                            of absolute accuracy.</li>
+                        <li>Always verify results independently before using them in professional, financial, or medical
+                            decisions.</li>
+                        <li>We shall not be liable for any loss or damage arising from the use of our tools.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">Right to Modify</div>
+                    <p>We reserve the right to <strong>update, modify, or remove any tool, feature, or content</strong>
+                        at any time without prior notice. Continued use of Toolsy.one constitutes acceptance of the
+                        latest terms.</p>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">Governing Law</div>
+                    <p>These terms are governed by applicable laws. Disputes shall be subject to the exclusive
+                        jurisdiction of the relevant courts.</p>
+                </div>
+
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-primary" data-close="termsModal" style="padding:0.6rem 1.5rem;">I
+                    Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── PRIVACY POLICY MODAL ──────────────────────────────── -->
+    <div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyMH">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="privacyMH">Privacy Policy <span class="modal-badge">Legal</span></h2>
+                <button class="modal-close-btn" data-close="privacyModal" aria-label="Close">&#10005;</button>
+            </div>
+            <div class="modal-body">
+
+                <div class="modal-section">
+                    <div class="modal-section-title">Our Commitment</div>
+                    <p>Your privacy is a core principle at Toolsy.one. We are committed to being transparent about what
+                        data we handle (and what we deliberately do not).</p>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">No Personal Data Collected</div>
+                    <ul>
+                        <li><strong>No personal data is collected, stored, or transmitted</strong> from any visitor or
+                            user of Toolsy.one.</li>
+                        <li>We do not ask for your name, email, phone number, or any personally identifiable information
+                            during normal use.</li>
+                        <li>All tool inputs are processed entirely within your browser.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">No User Accounts</div>
+                    <ul>
+                        <li>Toolsy.one <strong>does not offer or require user accounts</strong> or registrations of any
+                            kind.</li>
+                        <li>There is no sign-up, login, or profile system on this platform.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">Analytics</div>
+                    <ul>
+                        <li>We may use <strong>basic, privacy-friendly analytics</strong> to understand general usage
+                            patterns (e.g., page views, popular tools).</li>
+                        <li>Any analytics used collect only aggregated, non-personal data and do not track individuals.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">No Data Sharing</div>
+                    <ul>
+                        <li>We <strong>do not sell, share, or store any user data</strong> with third parties,
+                            advertisers, or data brokers &mdash; ever.</li>
+                        <li>Since no personal data is collected, there is nothing to share.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <div class="modal-section-title">Contact</div>
+                    <p>Questions about this policy? Email us at:<br>
+                        <a href="mailto:sarang499xxx@gmail.com"
+                            style="color:var(--primary); font-weight:600;">sarang499xxx@gmail.com</a>
+                    </p>
+                </div>
+
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-primary" data-close="privacyModal" style="padding:0.6rem 1.5rem;">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        /**
+         * Toolsy.one - Core Logic
+         */
+
+        // --- ROUTER ---
+        const routes = {
+            '/': {
+                title: 'Toolsy.one – Free Online Calculators & Everyday Tools',
+                desc: 'Use free online calculators and tools like percentage, EMI, BMI, age calculator, word counter, and image to PDF. Fast, private, no signup.',
+                component: renderHome
+            },
+            '/percentage-calculator': {
+                title: 'Percentage Calculator – Free Online Tool | Toolsy.one',
+                desc: 'Calculate percentages, percentage increase, and decrease easily. Free online percentage calculator tool.',
+                component: renderPercentageCalc
+            },
+            '/unit-converter': {
+                title: 'Unit Converter – Length, Weight, Temp | Toolsy.one',
+                desc: 'Convert length, weight, and temperature units instantly. Free online unit converter tool.',
+                component: renderUnitConverter
+            },
+            '/age-calculator': {
+                title: 'Age Calculator – Calculate Exact Age | Toolsy.one',
+                desc: 'Find out your exact age in years, months, and days based on your date of birth. Free online age calculator.',
+                component: renderAgeCalc
+            },
+            '/word-counter': {
+                title: 'Word & Character Counter – Check Reading Time | Toolsy.one',
+                desc: 'Count words, characters, and estimate reading time. Free online text analysis tool for writers.',
+                component: renderWordCounter
+            },
+            '/pdf-tools': {
+                title: 'Image to PDF Converter – Free & Private | Toolsy.one',
+                desc: 'Convert JPG and PNG images to PDF documents securely in your browser. No upload to server required.',
+                component: renderPdfTools
+            },
+            '/emi-calculator': {
+                title: 'EMI Calculator – Plan Loan Payments | Toolsy.one',
+                desc: 'Calculate your monthly loan EMI payments and total interest payable. Free financial calculator tool.',
+                component: renderEMICalc
+            },
+            '/bmi-calculator': {
+                title: 'BMI Calculator – Check Body Mass Index | Toolsy.one',
+                desc: 'Calculate your Body Mass Index (BMI) and discover your health category (Underweight, Normal, Overweight).',
+                component: renderBMICalc
+            },
+        };
+
+        const app = document.getElementById('app');
+        const themeToggle = document.getElementById('theme-toggle');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            themeToggle.innerHTML = savedTheme === 'dark' ? '<i class="ph ph-sun" style="font-size: 1.2rem;"></i>' : '<i class="ph ph-moon" style="font-size: 1.2rem;"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            themeToggle.innerHTML = next === 'dark' ? '<i class="ph ph-sun" style="font-size: 1.2rem;"></i>' : '<i class="ph ph-moon" style="font-size: 1.2rem;"></i>';
+        });
+
+        function router() {
+            const hash = window.location.hash.slice(1) || '/';
+            // Default to Home if route not found
+            const route = routes[hash] || routes['/'];
+
+            document.title = route.title;
+            // Update Meta Description
+            let metaDesc = document.querySelector('meta[name="description"]');
+            if (!metaDesc) {
+                metaDesc = document.createElement('meta');
+                metaDesc.name = "description";
+                document.head.appendChild(metaDesc);
+            }
+            metaDesc.content = route.desc;
+
+            app.innerHTML = '';
+            window.scrollTo(0, 0);
+
+            const component = route.component();
+            app.appendChild(component);
+        }
+
+        window.addEventListener('hashchange', router);
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            router();
+        });
+
+
+        // --- COMPONENTS ---
+
+        function createToolCard(link, icon, title, desc, badgeText = null) {
+            const badge = badgeText ? `<div class="tool-badge">${badgeText}</div>` : '';
+            return `
+                <a href="#${link}" class="card tool-card">
+                    ${badge}
+                    <div class="tool-icon-wrapper">
+                        <i class="ph ${icon}"></i>
+                    </div>
+                    <div class="tool-title">${title}</div>
+                    <div class="tool-desc">${desc}</div>
+                    <div class="tool-link-text">Open Tool <i class="ph ph-arrow-right"></i></div>
+                </a>
+            `;
+        }
+
+        function renderRelatedTools(currentHash) {
+            const allTools = [
+                { l: '/percentage-calculator', i: 'ph-percent', t: 'Percentage' },
+                { l: '/unit-converter', i: 'ph-arrows-left-right', t: 'Converter' },
+                { l: '/emi-calculator', i: 'ph-bank', t: 'EMI Calc' },
+                { l: '/bmi-calculator', i: 'ph-scales', t: 'BMI Calc' },
+                { l: '/age-calculator', i: 'ph-calendar', t: 'Age Calc' },
+                { l: '/word-counter', i: 'ph-text-aa', t: 'Word Counter' },
+                { l: '/pdf-tools', i: 'ph-file-pdf', t: 'Image to PDF' }
+            ];
+
+            // Filter out current and pick 3, or just show first 3 relevant. 
+            // For simplicity, shuffle or picking next 3. Let's just pick 3 that aren't current.
+            const others = allTools.filter(t => t.l !== currentHash);
+            const selected = others.slice(0, 3); // Just take first 3 for consistent testing
+
+            return `
+                <div class="related-tools">
+                    <h2>Related Tools</h2>
+                    <div class="related-grid">
+                        ${selected.map(t => `
+                            <a href="#${t.l}" class="related-card">
+                                <div class="related-icon"><i class="ph ${t.i}"></i></div>
+                                <div class="related-title">${t.t}</div>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function createContentSection(howTo, whyUse) {
+            return `
+                <div class="content-section">
+                    <h2>How to use this tool</h2>
+                    <ul>
+                        ${howTo.map(step => `<li>${step}</li>`).join('')}
+                    </ul>
+                    <div style="margin-top:2rem;"></div>
+                    <h2>Why use this tool?</h2>
+                    
+                        ${whyUse.map(p => `<p>${p}</p>`).join('')}
+                    
+                </div>
+            `;
+        }
+
+        // --- VIEWS ---
+
+        // 1. HOME VIEW
+        function renderHome() {
+            const div = document.createElement('div');
+            div.innerHTML = `
+                <section class="hero">
+                    <h1>Simple tools for<br>everyday calculations</h1>
+                    <p>Fast, free, and privacy-friendly tools you can use instantly — no signup required.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary" onclick="document.getElementById('grid').scrollIntoView({behavior: 'smooth'})">Use Tools</button>
+                        <a href="#/pdf-tools" class="btn btn-outline" style="border-radius:999px">Latest Tool</a>
+                    </div>
+                </section>
+
+                <div class="ad-slot"></div>
+
+                <div id="grid" class="tools-grid">
+                    ${createToolCard('/percentage-calculator', 'ph-percent', 'Percentage Calculator', 'Calculate percentages, increases, and decreases.')}
+                    ${createToolCard('/unit-converter', 'ph-arrows-left-right', 'Unit Converter', 'Convert Length, Weight, and Temperature instantly.')}
+                    ${createToolCard('/emi-calculator', 'ph-bank', 'EMI Calculator', 'Plan your loan payments with monthly EMI breakdown.')}
+                    ${createToolCard('/bmi-calculator', 'ph-scales', 'BMI Calculator', 'Check your Body Mass Index and health category.')}
+                    ${createToolCard('/age-calculator', 'ph-calendar', 'Age Calculator', 'Calculate your exact age in years, months, and days.')}
+                    ${createToolCard('/word-counter', 'ph-text-aa', 'Word Counter', 'Count words, characters, and reading time.')}
+                    ${createToolCard('/pdf-tools', 'ph-file-pdf', 'Image to PDF', 'Convert images to PDF completely in your browser.', 'New')}
+                </div>
+            `;
+            return div;
+        }
+
+        // 2. PERCENTAGE CALCULATOR
+        function renderPercentageCalc() {
+            const div = document.createElement('div');
+            div.className = 'tool-view';
+            div.innerHTML = `
+                <div class="tool-header">
+                    <h1>Percentage Calculator</h1>
+                    <p>Easily calculate percentages, percentage increase, and decrease.</p>
+                </div>
+
+                <div class="card">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-mode="basic">Basic %</button>
+                        <button class="tab-btn" data-mode="increase">Increase</button>
+                        <button class="tab-btn" data-mode="decrease">Decrease</button>
+                    </div>
+
+                    <div style="display: grid; gap: 1.5rem; align-items: center;">
+                        <div id="labels" style="font-weight: 500; font-size: 1.1rem;">What is <span class="highlight">X</span>% of <span class="highlight">Y</span>?</div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label">Percentage (X)</label>
+                                <input type="number" id="val-x" class="form-control" placeholder="e.g 20">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Value (Y)</label>
+                                <input type="number" id="val-y" class="form-control" placeholder="e.g 1500">
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:1rem;">
+                            <button class="btn btn-primary" id="calc-btn" style="flex:1">Calculate</button>
+                            <button class="btn btn-outline" id="reset-btn">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="result" class="result-box">
+                    <div class="result-label">Result</div>
+                    <div class="result-value" id="result-text">0</div>
+                </div>
+
+                <div class="ad-slot"></div>
+
+                ${createContentSection(
+                ['Select the calculation mode (Basic, Increase, or Decrease).', 'Enter the percentage value (X).', 'Enter the total value (Y).', 'Click "Calculate" to see the result instantly.'],
+                ['Percentage calculations are essential for everyday tasks like calculating tips, discounts during sales, or tax amounts.', 'Our tool provides three distinct modes, making it versatile for both simple math and financial planning.']
+            )}
+
+                ${renderRelatedTools('/percentage-calculator')}
+            `;
+
+            // Logic
+            setTimeout(() => {
+                const tabs = div.querySelectorAll('.tab-btn');
+                const label = div.querySelector('#labels');
+                const btn = div.querySelector('#calc-btn');
+                const reset = div.querySelector('#reset-btn');
+                const xInput = div.querySelector('#val-x');
+                const yInput = div.querySelector('#val-y');
+                const resBox = div.querySelector('#result');
+                const resText = div.querySelector('#result-text');
+
+                let mode = 'basic';
+
+                tabs.forEach(t => t.addEventListener('click', () => {
+                    tabs.forEach(b => b.classList.remove('active'));
+                    t.classList.add('active');
+                    mode = t.dataset.mode;
+
+                    if (mode === 'basic') label.innerHTML = 'What is <span style="color:var(--primary)">X</span>% of <span style="color:var(--primary)">Y</span>?';
+                    if (mode === 'increase') label.innerHTML = 'Increase <span style="color:var(--primary)">Y</span> by <span style="color:var(--primary)">X</span>%';
+                    if (mode === 'decrease') label.innerHTML = 'Decrease <span style="color:var(--primary)">Y</span> by <span style="color:var(--primary)">X</span>%';
+                }));
+
+                function calc() {
+                    const x = parseFloat(xInput.value);
+                    const y = parseFloat(yInput.value);
+                    if (isNaN(x) || isNaN(y)) return;
+
+                    let val = 0;
+                    if (mode === 'basic') val = (x / 100) * y;
+                    if (mode === 'increase') val = y * (1 + x / 100);
+                    if (mode === 'decrease') val = y * (1 - x / 100);
+
+                    resText.textContent = Number(val.toFixed(2));
+                    resBox.style.display = 'block';
+                }
+
+                btn.addEventListener('click', calc);
+                reset.addEventListener('click', () => {
+                    xInput.value = ''; yInput.value = ''; resBox.style.display = 'none';
+                });
+            }, 0);
+
+            return div;
+        }
+
+        // 3. BMI CALCULATOR
+        function renderBMICalc() {
+            const div = document.createElement('div');
+            div.className = 'tool-view';
+            div.innerHTML = `
+                <div class="tool-header">
+                    <h1>BMI Calculator</h1>
+                    <p>Check your Body Mass Index and health category.</p>
+                </div>
+
+                <div class="card">
+                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label class="form-label">Weight (kg)</label>
+                            <input type="number" id="bmi-weight" class="form-control" placeholder="70">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Height (cm)</label>
+                            <input type="number" id="bmi-height" class="form-control" placeholder="175">
+                        </div>
+                     </div>
+                     <button class="btn btn-primary" id="calc-bmi" style="width: 100%">Calculate BMI</button>
+                </div>
+
+                <div id="bmi-result" class="result-box">
+                    <div class="result-label">Your BMI Score</div>
+                    <div class="result-value" id="bmi-val">0</div>
+                    <div style="margin-top:0.5rem; font-weight:600; color: var(--text-secondary);" id="bmi-cat">Normal</div>
+                </div>
+
+                <div class="ad-slot"></div>
+                
+                 ${createContentSection(
+                ['Enter your weight in kilograms (kg).', 'Enter your height in centimeters (cm).', 'Click "Calculate BMI" to see your score and health category.'],
+                ['Body Mass Index (BMI) is a simple screening tool to identify possible weight problems for adults.', 'It allows you to understand if you are in a healthy weight range, underweight, or overweight.']
+            )}
+
+                ${renderRelatedTools('/bmi-calculator')}
+            `;
+
+            setTimeout(() => {
+                const btn = div.querySelector('#calc-bmi');
+                const wInput = div.querySelector('#bmi-weight');
+                const hInput = div.querySelector('#bmi-height');
+                const resBox = div.querySelector('#bmi-result');
+                const valEl = div.querySelector('#bmi-val');
+                const catEl = div.querySelector('#bmi-cat');
+
+                btn.addEventListener('click', () => {
+                    const w = parseFloat(wInput.value);
+                    const h = parseFloat(hInput.value);
+
+                    if (!w || !h) return;
+
+                    // BMI = kg / m^2
+                    const m = h / 100;
+                    const bmi = w / (m * m);
+
+                    valEl.textContent = bmi.toFixed(1);
+                    resBox.style.display = 'block';
+
+                    let cat = '';
+                    let color = '';
+                    if (bmi < 18.5) { cat = 'Underweight'; color = '#3B82F6'; }
+                    else if (bmi < 24.9) { cat = 'Normal Weight'; color = '#10B981'; }
+                    else if (bmi < 29.9) { cat = 'Overweight'; color = '#F59E0B'; }
+                    else { cat = 'Obese'; color = '#EF4444'; }
+
+                    catEl.textContent = cat;
+                    catEl.style.color = color;
+                    resBox.style.borderLeftColor = color;
+                });
+            }, 0);
+            return div;
+        }
+
+        // 4. EMI CALCULATOR
+        function renderEMICalc() {
+            const div = document.createElement('div');
+            div.className = 'tool-view';
+            div.innerHTML = `
+                <div class="tool-header">
+                    <h1>EMI Calculator</h1>
+                    <p>Estimate your monthly loan payments.</p>
+                </div>
+
+                <div class="card">
+                     <div class="form-group">
+                        <label class="form-label">Loan Amount</label>
+                        <input type="number" id="emi-p" class="form-control" placeholder="e.g 100000">
+                     </div>
+                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Interest Rate (%)</label>
+                            <input type="number" id="emi-r" class="form-control" placeholder="e.g 10.5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tenure (Years)</label>
+                            <input type="number" id="emi-n" class="form-control" placeholder="e.g 5">
+                        </div>
+                     </div>
+                     <button class="btn btn-primary" id="calc-emi" style="width: 100%">Calculate EMI</button>
+                </div>
+
+                <div id="emi-result" class="result-box">
+                    <div class="result-label">Monthly EMI</div>
+                    <div class="result-value" id="emi-val">0</div>
+                    <div class="result-label" style="margin-top:1rem; font-size:0.8rem">Total Interest Payable</div>
+                    <div style="font-size:1.2rem; font-weight:600; color:var(--text-secondary)" id="total-int">0</div>
+                </div>
+                
+                <div class="ad-slot"></div>
+
+                ${createContentSection(
+                ['Enter the total loan amount.', 'Input the annual interest rate.', 'Specify the loan tenure in years.', 'Click "Calculate EMI" to see your monthly breakdown.'],
+                ['Planning a loan requires understanding your future liabilities. This EMI calculator helps you visualize your monthly outflow.', 'It also calculates the total interest you will pay over the life of the loan.']
+            )}
+
+                ${renderRelatedTools('/emi-calculator')}
+            `;
+
+            setTimeout(() => {
+                const btn = div.querySelector('#calc-emi');
+                const pIn = div.querySelector('#emi-p');
+                const rIn = div.querySelector('#emi-r');
+                const nIn = div.querySelector('#emi-n');
+                const box = div.querySelector('#emi-result');
+                const emiVal = div.querySelector('#emi-val');
+                const intVal = div.querySelector('#total-int');
+
+                btn.addEventListener('click', () => {
+                    const P = parseFloat(pIn.value);
+                    const R = parseFloat(rIn.value);
+                    const N = parseFloat(nIn.value);
+
+                    if (!P || !R || !N) return;
+
+                    const r = R / 12 / 100;
+                    const n = N * 12; // Months
+
+                    // E = P * r * (1+r)^n / ((1+r)^n - 1)
+                    const emi = P * r * (Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1));
+                    const totalPay = emi * n;
+                    const totalInt = totalPay - P;
+
+                    emiVal.textContent = Math.round(emi).toLocaleString();
+                    intVal.textContent = Math.round(totalInt).toLocaleString();
+                    box.style.display = 'block';
+                });
+            }, 0);
+
+            return div;
+        }
+
+        // 5. WORD COUNTER
+        function renderWordCounter() {
+            const div = document.createElement('div');
+            div.className = 'tool-view';
+            div.innerHTML = `
+                <div class="tool-header">
+                    <h1>Word & Character Counter</h1>
+                    <p>Real-time text analysis/reading time estimator.</p>
+                </div>
+
+                <div class="card">
+                     <textarea id="word-input" class="form-control" rows="10" placeholder="Type or paste your text here..." style="resize:vertical"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                    <div class="card" style="text-align:center; padding:1.5rem">
+                         <div class="tool-title" style="font-size:2rem; color:var(--primary)" id="wc-w">0</div>
+                         <div class="tool-desc">Words</div>
+                    </div>
+                    <div class="card" style="text-align:center; padding:1.5rem">
+                         <div class="tool-title" style="font-size:2rem; color:var(--primary)" id="wc-c">0</div>
+                         <div class="tool-desc">Chars</div>
+                    </div>
+                     <div class="card" style="text-align:center; padding:1.5rem">
+                         <div class="tool-title" style="font-size:2rem; color:var(--primary)" id="wc-ns">0</div>
+                         <div class="tool-desc">No Spaces</div>
+                    </div>
+                     <div class="card" style="text-align:center; padding:1.5rem">
+                         <div class="tool-title" style="font-size:2rem; color:var(--primary)" id="wc-time">0m</div>
+                         <div class="tool-desc">Read Time</div>
+                    </div>
+                </div>
+                
+                <div class="ad-slot"></div>
+
+                ${createContentSection(
+                ['Paste your text into the box above.', 'View word count, character count, and reading time instantly.', 'Use the "No Spaces" metric for strict character limits.'],
+                ['Writers, students, and professionals use word counters to meet assignment requirements or optimize content length.', 'The reading time estimate helps you gauge how long it will take an average person to read your text.']
+            )}
+
+                ${renderRelatedTools('/word-counter')}
+            `;
+
+            setTimeout(() => {
+                const tarea = div.querySelector('#word-input');
+                const w = div.querySelector('#wc-w');
+                const c = div.querySelector('#wc-c');
+                const ns = div.querySelector('#wc-ns');
+                const t = div.querySelector('#wc-time');
+
+                tarea.addEventListener('input', () => {
+                    const val = tarea.value;
+                    const words = val.trim() === '' ? 0 : val.trim().split(/\s+/).length;
+                    const chars = val.length;
+                    const charsNoSpace = val.replace(/\s/g, '').length;
+
+                    // Avg reading speed 200 wpm
+                    const min = Math.ceil(words / 200);
+
+                    w.textContent = words;
+                    c.textContent = chars;
+                    ns.textContent = charsNoSpace;
+                    t.textContent = min + ' m';
+                });
+            }, 0);
+
+            return div;
+        }
+
+        // 6. UNIT CONVERTER
+        function renderUnitConverter() {
+            const div = document.createElement('div');
+            div.className = 'tool-view';
+            div.innerHTML = `
+                <div class="tool-header">
+                    <h1>Unit Converter</h1>
+                    <p>Convert common measurements instantly.</p>
+                </div>
+
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                         <select id="u-cat" class="form-control">
+                            <option value="length">Length</option>
+                            <option value="weight">Weight</option>
+                            <option value="temp">Temperature</option>
+                        </select>
+                    </div>
+                    
+                    <div style="display:flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items:center">
+                            <input type="number" id="u-from-val" class="form-control" placeholder="From">
+                            <select id="u-from-unit" class="form-control"></select>
+                        </div>
+                        <div style="text-align:center; color:var(--text-muted)"><i class="ph ph-arrow-down" style="font-size:1.5rem"></i></div>
+                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items:center">
+                            <input type="text" id="u-to-val" class="form-control" readonly style="background:var(--bg-input); font-weight:bold">
+                            <select id="u-to-unit" class="form-control"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="ad-slot"></div>
+
+                ${createContentSection(
+                ['Select the category (Length, Weight, or Temperature).', 'Choose the source unit (From) and target unit (To).', 'Enter the value to see the converted result instantly.'],
+                ['Quickly converting between Metric and Imperial units is essential for travel, science, and cooking.', 'This tool provides accurate conversions for the most common unit types.']
+            )}
+
+                ${renderRelatedTools('/unit-converter')}
+            `;
+
+            setTimeout(() => {
+                const catSel = div.querySelector('#u-cat');
+                const fVal = div.querySelector('#u-from-val');
+                const tVal = div.querySelector('#u-to-val');
+                const fUnit = div.querySelector('#u-from-unit');
+                const tUnit = div.querySelector('#u-to-unit');
+
+                const data = {
+                    length: ['Meters', 'Kilometers', 'Centimeters', 'Millimeters', 'Miles', 'Yards', 'Feet', 'Inches'],
+                    weight: ['Kilograms', 'Grams', 'Milligrams', 'Pounds', 'Ounces'],
+                    temp: ['Celsius', 'Fahrenheit', 'Kelvin']
+                };
+
+                function populate() {
+                    const c = catSel.value;
+                    const opts = data[c].map(x => `<option value="${x}">${x}</option>`).join('');
+                    fUnit.innerHTML = opts;
+                    tUnit.innerHTML = opts;
+                    // defaults
+                    if (c === 'length') { tUnit.value = 'Feet'; }
+                    convert();
+                }
+
+                function convert() {
+                    const v = parseFloat(fVal.value);
+                    if (isNaN(v)) { tVal.value = ''; return; }
+
+                    const c = catSel.value;
+                    const f = fUnit.value;
+                    const t = tUnit.value;
+                    let res = v;
+
+                    if (c === 'length') {
+                        const toM = { 'Meters': 1, 'Kilometers': 1000, 'Centimeters': 0.01, 'Millimeters': 0.001, 'Miles': 1609.34, 'Yards': 0.9144, 'Feet': 0.3048, 'Inches': 0.0254 };
+                        res = (v * toM[f]) / toM[t];
+                    }
+                    else if (c === 'weight') {
+                        const toG = { 'Grams': 1, 'Kilograms': 1000, 'Milligrams': 0.001, 'Pounds': 453.592, 'Ounces': 28.3495 };
+                        res = (v * toG[f]) / toG[t];
+                    }
+                    else {
+                        // Temp
+                        let k = v;
+                        if (f === 'Celsius') k = v + 273.15;
+                        if (f === 'Fahrenheit') k = (v - 32) * 5 / 9 + 273.15;
+
+                        if (t === 'Celsius') res = k - 273.15;
+                        else if (t === 'Fahrenheit') res = (k - 273.15) * 9 / 5 + 32;
+                        else res = k;
+                    }
+
+                    // formatting
+                    tVal.value = Number(res.toPrecision(7)).toString();
+                }
+
+                catSel.addEventListener('change', populate);
+                fVal.addEventListener('input', convert);
+                fUnit.addEventListener('change', convert);
+                tUnit.addEventListener('change', convert);
+                populate();
+
+            }, 0);
+
+            return div;
+        }
+
+        // 7. AGE CALCULATOR
+        function renderAgeCalc() {
+            const div = document.createElement('div');
+            div.className = 'tool-view';
+            div.innerHTML = `
+                <div class="tool-header">
+                    <h1>Age Calculator</h1>
+                    <p>Calculate your precise age from your date of birth.</p>
+                </div>
+                <div class="card" style="max-width:500px; margin:0 auto">
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" id="age-dob" class="form-control" style="font-size:1.1rem; padding:1rem;">
+                    </div>
+                    <button class="btn btn-primary" id="calc-age" style="width:100%">Calculate Age</button>
+                    
+                    <div id="age-res" style="display:none; text-align:center; margin-top:2rem; padding-top:2rem; border-top:1px solid var(--border-color)">
+                         <div style="font-size:4rem; font-weight:800; color:var(--primary); line-height:1" id="val-y">0</div>
+                         <div style="color:var(--text-muted); margin-bottom:1.5rem">Years Old</div>
+                         
+                         <div style="display:flex; justify-content:center; gap:2rem">
+                            <div><div class="tool-title" id="val-m">0</div><div class="tool-desc">Months</div></div>
+                            <div><div class="tool-title" id="val-d">0</div><div class="tool-desc">Days</div></div>
+                         </div>
+                    </div>
+                </div>
+                <div class="ad-slot"></div>
+
+                ${createContentSection(
+                ['Select your date of birth from the calendar input.', 'Click "Calculate Age".', 'See your exact age in years, months, and days.'],
+                ['This tool handles leap years and variable month lengths to give you a mathematically precise age calculation.', 'Useful for tracking milestones, eligibility, or just curiosity.']
+            )}
+
+                ${renderRelatedTools('/age-calculator')}
+            `;
+
+            setTimeout(() => {
+                const btn = div.querySelector('#calc-age');
+                const dobIn = div.querySelector('#age-dob');
+                const box = div.querySelector('#age-res');
+                const yEl = div.querySelector('#val-y');
+                const mEl = div.querySelector('#val-m');
+                const dEl = div.querySelector('#val-d');
+
+                btn.addEventListener('click', () => {
+                    const dob = new Date(dobIn.value);
+                    const now = new Date();
+                    if (isNaN(dob)) return;
+
+                    let years = now.getFullYear() - dob.getFullYear();
+                    let months = now.getMonth() - dob.getMonth();
+                    let days = now.getDate() - dob.getDate();
+
+                    if (months < 0 || (months === 0 && days < 0)) {
+                        years--;
+                        months += 12;
+                    }
+                    if (days < 0) {
+                        const p = new Date(now.getFullYear(), now.getMonth(), 0);
+                        days += p.getDate();
+                        months--;
+                    }
+
+                    yEl.textContent = years;
+                    mEl.textContent = months;
+                    dEl.textContent = days;
+                    box.style.display = 'block';
+                });
+            }, 0);
+
+            return div;
+        }
+
+        // 8. PDF TOOLS
+        function renderPdfTools() {
+            const div = document.createElement('div');
+            div.className = 'tool-view';
+            div.innerHTML = `
+                <div class="tool-header">
+                    <h1>Image to PDF Converter</h1>
+                    <p>Securely convert your images to PDF documents. Files are processed locally.</p>
+                </div>
+
+                <div class="card" style="text-align:center; padding:3rem; border:2px dashed var(--border-color); cursor:pointer" id="drop-area">
+                    <i class="ph ph-images" style="font-size:3rem; color:var(--text-muted)"></i>
+                    <h3 style="margin:1rem 0 0.5rem">Click or Drag Images Here</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem">Supports JPG, PNG</p>
+                    <input type="file" id="file-in" multiple accept="image/*" hidden>
+                </div>
+
+                <div id="preview" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)); gap:1rem; margin-top:2rem;"></div>
+
+                <button class="btn btn-primary" id="dl-pdf" style="width:100%; margin-top:2rem; display:none"><i class="ph ph-download-simple"></i> Download PDF</button>
+
+                <div class="ad-slot"></div>
+
+                ${createContentSection(
+                ['Click or drag your JPG/PNG images into the drop area.', 'Review the image previews.', 'Click "Download PDF" to generate and save your file.'],
+                ['Your files never leave your device. All processing happens in your browser for maximum privacy.', 'Perfect for combining receipts, photos, or documents into a single PDF file.']
+            )}
+
+                ${renderRelatedTools('/pdf-tools')}
+            `;
+
+            setTimeout(() => {
+                const drop = div.querySelector('#drop-area');
+                const inp = div.querySelector('#file-in');
+                const prev = div.querySelector('#preview');
+                const btn = div.querySelector('#dl-pdf');
+                let images = [];
+
+                drop.addEventListener('click', () => inp.click());
+                inp.addEventListener('change', e => handle(e.target.files));
+
+                drop.addEventListener('dragover', e => { e.preventDefault(); drop.style.borderColor = 'var(--primary)'; });
+                drop.addEventListener('dragleave', e => { e.preventDefault(); drop.style.borderColor = 'var(--border-color)'; });
+                drop.addEventListener('drop', e => { e.preventDefault(); drop.style.borderColor = 'var(--border-color)'; handle(e.dataTransfer.files); });
+
+                function handle(files) {
+                    Array.from(files).forEach(f => {
+                        if (!f.type.startsWith('image/')) return;
+                        const r = new FileReader();
+                        r.onload = () => {
+                            images.push(r.result);
+                            const img = document.createElement('div');
+                            img.style.backgroundImage = `url(${r.result})`;
+                            img.style.height = '100px';
+                            img.style.borderRadius = '0.5rem';
+                            img.style.backgroundSize = 'cover';
+                            img.style.backgroundPosition = 'center';
+                            prev.appendChild(img);
+                            btn.style.display = 'inline-flex';
+                        };
+                        r.readAsDataURL(f);
+                    });
+                }
+
+                btn.addEventListener('click', () => {
+                    if (images.length === 0) return;
+
+                    // 1. Generate & Download
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF();
+                    images.forEach((img, i) => {
+                        if (i > 0) pdf.addPage();
+                        const props = pdf.getImageProperties(img);
+                        const w = pdf.internal.pageSize.getWidth();
+                        const h = (props.height * w) / props.width;
+                        pdf.addImage(img, 'JPEG', 0, 0, w, h);
+                    });
+                    pdf.save('toolsy-document.pdf');
+
+                    // 2. UX: Success feedback (Visual only)
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<i class="ph ph-check-circle" style="font-size:1.2rem"></i> Downloaded!';
+                    btn.style.backgroundColor = '#059669'; // Emerald 600
+                    btn.style.borderColor = '#059669';
+                    btn.disabled = true;
+
+                    // 3. FORCE RESET after 1.5 seconds (Independent of download event)
+                    setTimeout(() => {
+                        // Clear Data
+                        images = [];
+
+                        // Clear UI
+                        prev.innerHTML = '';
+                        inp.value = ''; // Reset file input
+
+                        // Reset Button
+                        btn.style.display = 'none';
+                        btn.innerHTML = originalText;
+                        btn.style.backgroundColor = '';
+                        btn.style.borderColor = '';
+                        btn.disabled = false;
+
+                        // Optional: Flash the drop area to show it's ready
+                        drop.style.borderColor = 'var(--primary)';
+                        setTimeout(() => drop.style.borderColor = '', 300);
+                    }, 1500);
+                });
+            }, 0);
+
+            return div;
+        }
+
+    </script>
+
+    <!-- ── MODAL LOGIC ─────────────────────────────────────────── -->
+    <script>
+        (function () {
+            function openModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                const closeBtn = el.querySelector('[data-close]');
+                if (closeBtn) setTimeout(() => closeBtn.focus(), 60);
+            }
+
+            function closeModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            // Open buttons
+            document.getElementById('openTermsBtn').addEventListener('click', () => openModal('termsModal'));
+            document.getElementById('openPrivacyBtn').addEventListener('click', () => openModal('privacyModal'));
+
+            // Close buttons (X + action buttons share data-close attr)
+            document.querySelectorAll('[data-close]').forEach(btn => {
+                btn.addEventListener('click', () => closeModal(btn.dataset.close));
+            });
+
+            // Click backdrop to close
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', function (e) {
+                    if (e.target === this) closeModal(this.id);
+                });
+            });
+
+            // Escape key
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+                }
+            });
+
+            // Contact reveal toggle
+            const contactBtn = document.getElementById('contactRevealBtn');
+            const contactReveal = document.getElementById('contactEmailReveal');
+            let contactOpen = false;
+            contactBtn.addEventListener('click', () => {
+                contactOpen = !contactOpen;
+                if (contactOpen) {
+                    contactReveal.style.maxHeight = '2.5rem';
+                    contactReveal.style.opacity = '1';
+                    contactBtn.style.color = 'var(--primary)';
+                } else {
+                    contactReveal.style.maxHeight = '0';
+                    contactReveal.style.opacity = '0';
+                    contactBtn.style.color = '';
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
