@@ -489,28 +489,6 @@
         }
 
 
-        /* Ads */
-        .ad-slot {
-            width: 100%;
-            height: 100px;
-            background-color: var(--bg-input);
-            margin: 2rem 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: var(--radius-md);
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            border: 1px dashed var(--border-color);
-            position: relative;
-        }
-
-        .ad-slot::after {
-            content: "Advertisement Space";
-        }
-
         /* Footer */
         footer {
             background-color: var(--bg-card);
@@ -1124,7 +1102,6 @@
                     </div>
                 </section>
 
-                <div class="ad-slot"></div>
 
                 <div id="grid" class="tools-grid">
                     ${createToolCard('/percentage-calculator', 'ph-percent', 'Percentage Calculator', 'Calculate percentages, increases, and decreases.')}
@@ -1182,7 +1159,6 @@
                     <div class="result-value" id="result-text">0</div>
                 </div>
 
-                <div class="ad-slot"></div>
 
                 ${createContentSection(
                 ['Select the calculation mode (Basic, Increase, or Decrease).', 'Enter the percentage value (X).', 'Enter the total value (Y).', 'Click "Calculate" to see the result instantly.'],
@@ -1268,7 +1244,6 @@
                     <div style="margin-top:0.5rem; font-weight:600; color: var(--text-secondary);" id="bmi-cat">Normal</div>
                 </div>
 
-                <div class="ad-slot"></div>
                 
                  ${createContentSection(
                 ['Enter your weight in kilograms (kg).', 'Enter your height in centimeters (cm).', 'Click "Calculate BMI" to see your score and health category.'],
@@ -1349,7 +1324,6 @@
                     <div style="font-size:1.2rem; font-weight:600; color:var(--text-secondary)" id="total-int">0</div>
                 </div>
                 
-                <div class="ad-slot"></div>
 
                 ${createContentSection(
                 ['Enter the total loan amount.', 'Input the annual interest rate.', 'Specify the loan tenure in years.', 'Click "Calculate EMI" to see your monthly breakdown.'],
@@ -1425,7 +1399,6 @@
                     </div>
                 </div>
                 
-                <div class="ad-slot"></div>
 
                 ${createContentSection(
                 ['Paste your text into the box above.', 'View word count, character count, and reading time instantly.', 'Use the "No Spaces" metric for strict character limits.'],
@@ -1493,7 +1466,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="ad-slot"></div>
 
                 ${createContentSection(
                 ['Select the category (Length, Weight, or Temperature).', 'Choose the source unit (From) and target unit (To).', 'Enter the value to see the converted result instantly.'],
@@ -1595,7 +1567,6 @@
                          </div>
                     </div>
                 </div>
-                <div class="ad-slot"></div>
 
                 ${createContentSection(
                 ['Select your date of birth from the calendar input.', 'Click "Calculate Age".', 'See your exact age in years, months, and days.'],
@@ -1663,7 +1634,6 @@
 
                 <button class="btn btn-primary" id="dl-pdf" style="width:100%; margin-top:2rem; display:none"><i class="ph ph-download-simple"></i> Download PDF</button>
 
-                <div class="ad-slot"></div>
 
                 ${createContentSection(
                 ['Click or drag your JPG/PNG images into the drop area.', 'Review the image previews.', 'Click "Download PDF" to generate and save your file.'],
